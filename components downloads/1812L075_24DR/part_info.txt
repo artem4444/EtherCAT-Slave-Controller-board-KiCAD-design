@@ -1,0 +1,9 @@
+Manufacturer=LITTELFUSE
+PartNumber=1812L075/24DR
+PartCategory=Resettable Fuse
+PackageCategory=Other
+PinCount=2
+Version=2.1
+Released=2016-09-12 13:36:29
+Downloaded=2025-09-03 11:17:05
+3D=Y

@@ -1,0 +1,515 @@
+# ESC Board KiCad Schematic Representation
+
+## Component List and Pin Assignments
+
+### Main Controller
+**U1: AX58100LT (LQFP-144)**
+- Pin 6: SPI_MISO, UART_RX
+- Pin 19: LED_RUN (INIT/SAFEOP/POWER LEDs)
+- Pin 20: LED_ERR (PREOP/OP LEDs)
+- Pin 23: P1_TXOP (EtherCAT OUT TX+)
+- Pin 24: P1_TXON (EtherCAT OUT TX-)
+- Pin 25: P1_RXIP (EtherCAT OUT RX+)
+- Pin 26: P1_RXIN (EtherCAT OUT RX-)
+- Pin 30: XSCO (Crystal Out)
+- Pin 31: XSCI (Crystal In)
+- Pin 35: P0_RXIN (EtherCAT IN RX-)
+- Pin 36: P0_RXIP (EtherCAT IN RX+)
+- Pin 37: P0_TXON (EtherCAT IN TX-)
+- Pin 38: P0_TXOP (EtherCAT IN TX+)
+- Pin 42: PULB (DIO_1)
+- Pin 43: MSCLK (SPI_CLK, SWD_CLK)
+- Pin 47: MMOSI (SPI_MOSI, SWD_DIO)
+- Pin 48: PULAB (DIO_2)
+- Pin 51: MINT (INT/RST)
+- Pin 53: MSS[1] (TDO, ADDR_1)
+- Pin 57: RSTN (NRST)
+- Pin 60: MSS[0] (TDI, ADDR_0)
+- Pin 62: I2C_SCL
+- Pin 63: I2C_SDA
+- Pin 64: SCLK (SPI_CS)
+- Pin 67: ADDR_2
+- Pin 69: ADDR_3
+- Pin 78: MOSI (UART_TX)
+- VCC pins: Multiple 3.3V connections
+- GND pins: Multiple ground connections
+
+### Power Management
+**F1: 1812L075/24DR (Resettable Fuse)**
+- Pin 1: +24V Input (from J3)
+- Pin 2: Protected 24V (to U3, D1, J4)
+
+**D1: SMAJ28CA (TVS Diode)**
+- Pin 1: Protected 24V
+- Pin 2: GND
+
+**D2: B340A-13-F (Schottky Diode)**
+- Pin 1: +24V Input
+- Pin 2: GND
+
+**U3: TPS54331DDA (Power Regulator)**
+- Pin 1: VIN (24V from F1)
+- Pin 2: EN (3.3V)
+- Pin 3: SS (Soft Start)
+- Pin 4: FB (Feedback)
+- Pin 5: COMP (Compensation)
+- Pin 6: GND
+- Pin 7: SW (Switch Output)
+- Pin 8: VIN (24V from F1)
+- EPAD: GND (Thermal)
+
+**L1: 22μH Power Inductor**
+- Pin 1: SW Input (from U3 Pin 7)
+- Pin 2: 3.3V Output (to C1, C2, 3.3V plane)
+
+**C1: 220μF Tantalum**
+- Pin 1: 3.3V (from L1)
+- Pin 2: GND
+
+**C2: 220μF Tantalum**
+- Pin 1: 3.3V (from L1)
+- Pin 2: GND
+
+### Ethernet Termination
+**R4: 100Ω ±1% (TX Termination)**
+- Pin 1: TX+ Input (from J1)
+- Pin 2: TX- Input (from J1)
+
+**R5: 100Ω ±1% (RX Termination)**
+- Pin 1: RX+ Input (from J1)
+- Pin 2: RX- Input (from J1)
+
+### Clock System
+**Y1: 25MHz Crystal (HC-49S)**
+- Pin 1: XTAL_IN (to U1 Pin 31)
+- Pin 2: XTAL_OUT (to U1 Pin 30)
+
+**C11: 18pF C0G (Load Cap)**
+- Pin 1: XTAL_IN (to Y1 Pin 1)
+- Pin 2: GND
+
+**C12: 18pF C0G (Load Cap)**
+- Pin 1: XTAL_OUT (to Y1 Pin 2)
+- Pin 2: GND
+
+### Memory
+**U2: 24LC64-I/SN (EEPROM)**
+- Pin 1: A0 (GND)
+- Pin 2: A1 (GND)
+- Pin 3: A2 (GND)
+- Pin 4: VSS (GND)
+- Pin 5: SDA (I2C to U1 Pin 63)
+- Pin 6: SCL (I2C to U1 Pin 62)
+- Pin 7: WP (Write Protect to R2)
+- Pin 8: VCC (3.3V)
+
+**R1: 2.2kΩ (I2C Pull-up)**
+- Pin 1: SDA (to U2 Pin 5)
+- Pin 2: 3.3V
+
+**R2: 10kΩ (Write Protect)**
+- Pin 1: WP (to U2 Pin 7)
+- Pin 2: 3.3V
+
+### Connectors
+**J1: RJ45 (EtherCAT IN)**
+- Pin 1: TX+ (to R4 Pin 1)
+- Pin 2: TX- (to R4 Pin 2)
+- Pin 3: RX+ (to R5 Pin 1)
+- Pin 6: RX- (to R5 Pin 2)
+- Shield: GND
+
+**J2: RJ45 (EtherCAT OUT)**
+- Pin 1: TX+ (to U1 Pin 38)
+- Pin 2: TX- (to U1 Pin 37)
+- Pin 3: RX+ (to U1 Pin 36)
+- Pin 6: RX- (to U1 Pin 35)
+- Shield: GND
+
+**J3: JST XH-2 (Power Input)**
+- Pin 1: +24V (to F1 Pin 1, D2 Pin 1)
+- Pin 2: GND
+
+**J4: JST XH-14 (Module Interface)**
+- Pin 1: TX+ (EtherCAT, to R4 Pin 1)
+- Pin 2: TX- (EtherCAT, to R4 Pin 2)
+- Pin 3: RX+ (EtherCAT, to R5 Pin 1)
+- Pin 4: RX- (EtherCAT, to R5 Pin 2)
+- Pin 5: GND (EtherCAT shield)
+- Pin 6: GND (Signal return)
+- Pin 7: SPI_CLK (to U1 Pin 43, D8 Pin 1)
+- Pin 8: SPI_MOSI (to U1 Pin 47, D9 Pin 1)
+- Pin 9: SPI_MISO (to U1 Pin 6, D10 Pin 1)
+- Pin 10: SPI_CS (to U1 Pin 64, D11 Pin 1)
+- Pin 11: +24V Out (from F1 Pin 2)
+- Pin 12: +3.3V Out (from L1 Pin 2)
+- Pin 13: DIO_1 (to U1 Pin 42)
+- Pin 14: DIO_2 (to U1 Pin 48)
+
+**J5: 2x5 Header (SWD/JTAG)**
+- Pin 1: SWD_CLK (to U1 Pin 43)
+- Pin 2: SWD_DIO (to U1 Pin 47)
+- Pin 3: UART_TX (to U1 Pin 78)
+- Pin 4: UART_RX (to U1 Pin 6)
+- Pin 5: GND
+- Pin 6: 3.3V (from L1 Pin 2)
+- Pin 7: NRST (to U1 Pin 57)
+- Pin 8: GND
+- Pin 9: TDI (to U1 Pin 60)
+- Pin 10: TDO (to U1 Pin 53)
+
+**J6: 2x4 Header (EEPROM Programming)**
+- Pin 1: SDA (to U2 Pin 5)
+- Pin 2: SCL (to U2 Pin 6)
+- Pin 3: 3.3V (from L1 Pin 2)
+- Pin 4: GND
+- Pin 5: WP (to U2 Pin 7)
+- Pin 6: GND
+- Pin 7: 3.3V (from L1 Pin 2)
+- Pin 8: GND
+
+**SW1: 8-Position DIP Switch**
+- Pin 1: ADDR_0 (to U1 Pin 60)
+- Pin 2: ADDR_1 (to U1 Pin 53)
+- Pin 3: ADDR_2 (to U1 Pin 67)
+- Pin 4: ADDR_3 (to U1 Pin 69)
+- Pin 5: ADDR_4
+- Pin 6: ADDR_5
+- Pin 7: ADDR_6
+- Pin 8: ADDR_7
+- Common: GND
+
+### Status LEDs (Bottom Side)
+**D3: Red LED (INIT State)**
+- Pin 1: INIT_LED (to U1 Pin 19)
+- Pin 2: Current Limit (to R8 Pin 1)
+
+**D4: Yellow LED (PREOP State)**
+- Pin 1: PREOP_LED (to U1 Pin 20)
+- Pin 2: Current Limit (to R9 Pin 1)
+
+**D5: Blue LED (SAFEOP State)**
+- Pin 1: SAFEOP_LED (to U1 Pin 19)
+- Pin 2: Current Limit (to R10 Pin 1)
+
+**D6: Green LED (OP State)**
+- Pin 1: OP_LED (to U1 Pin 20)
+- Pin 2: Current Limit (to R11 Pin 1)
+
+**D7: White LED (Power Status)**
+- Pin 1: POWER_LED (to U1 Pin 19)
+- Pin 2: Current Limit (to R12 Pin 1)
+
+**R8-R12: 1kΩ LED Current Limit Resistors**
+- Pin 1: LED Current Limit
+- Pin 2: GND
+
+### ESD Protection (Bottom Side)
+**D8: PESD3V3S1UL (SPI_CLK Protection)**
+- Pin 1: SPI_CLK (from J4 Pin 1)
+- Pin 2: GND
+
+**D9: PESD3V3S1UL (SPI_MOSI Protection)**
+- Pin 1: SPI_MOSI (from J4 Pin 2)
+- Pin 2: GND
+
+**D10: PESD3V3S1UL (SPI_MISO Protection)**
+- Pin 1: SPI_MISO (from J4 Pin 3)
+- Pin 2: GND
+
+**D11: PESD3V3S1UL (SPI_CS Protection)**
+- Pin 1: SPI_CS (from J4 Pin 4)
+- Pin 2: GND
+
+### Power Supply Feedback
+**R3: 10kΩ (Feedback Resistor)**
+- Pin 1: FB (to U3 Pin 4)
+- Pin 2: 3.3V (from L1 Pin 2)
+
+**C4: 100nF (Soft Start Capacitor)**
+- Pin 1: SS (to U3 Pin 3)
+- Pin 2: GND
+
+**C5: 100nF (Compensation Capacitor)**
+- Pin 1: COMP (to U3 Pin 5)
+- Pin 2: GND
+
+### Decoupling Capacitors
+**C3, C6, C7, C8: 100nF (Decoupling)**
+- Pin 1: VCC (to U1 VCC pins)
+- Pin 2: GND
+
+**C9, C10: 10μF (Bulk Decoupling)**
+- Pin 1: VCC (to U1 VCC pins)
+- Pin 2: GND
+
+## Power Distribution
+- **24V Input**: J3 Pin 1 → F1 Pin 1 → U3 Pin 1,8 → D1 Pin 1 → J4 Pin 11
+- **3.3V Output**: U3 Pin 7 → L1 Pin 1 → L1 Pin 2 → C1, C2, 3.3V plane → J4 Pin 12
+- **Ground**: All GND pins connected to ground plane (Layers 2 & 6)
+
+## Signal Routing
+- **Ethernet**: J1 → R4, R5 → U1 (P0 pins), U1 (P1 pins) → J2
+- **EtherCAT Module**: U1 (P1 pins) → R4, R5 → J4 (Pins 1-4)
+- **SPI**: U1 → J4 (Pins 7-10, with ESD protection D8-D11)
+- **I2C**: U1 → U2, J6 (with pull-up R1)
+- **Clock**: Y1 → U1 (with load caps C11, C12)
+- **Status LEDs**: U1 → D3-D7 → R8-R12 → GND
+- **Development**: U1 → J5, J6, SW1
+
+---
+
+# VISUAL MATRIX REPRESENTATION
+
+## TOP SIDE LAYOUT (90mm × 90mm)
+```
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           ESC BOARD TOP SIDE                                    │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                 │
+│  J1[RJ45]     J2[RJ45]                                                         │
+│  ┌─────┐      ┌─────┐                                                          │
+│  │1 TX+│──────│1 TX+│                                                          │
+│  │2 TX-│──────│2 TX-│                                                          │
+│  │3 RX+│──────│3 RX+│                                                          │
+│  │6 RX-│──────│6 RX-│                                                          │
+│  │S GND│──────│S GND│                                                          │
+│  └─────┘      └─────┘                                                          │
+│     │            │                                                              │
+│     │            │                                                              │
+│     ▼            ▼                                                              │
+│  ┌─────┐      ┌─────┐                                                          │
+│  │R4   │      │     │                                                          │
+│  │100Ω │      │     │                                                          │
+│  └─────┘      │     │                                                          │
+│     │         │     │                                                          │
+│     ▼         │     │                                                          │
+│  ┌─────┐      │     │                                                          │
+│  │R5   │      │     │                                                          │
+│  │100Ω │      │     │                                                          │
+│  └─────┘      │     │                                                          │
+│     │         │     │                                                          │
+│     ▼         │     │                                                          │
+│                                                                                 │
+│                    ┌─────────────────────────────────┐                         │
+│                    │            U1                   │                         │
+│                    │        AX58100LT                │                         │
+│                    │        LQFP-144                 │                         │
+│                    │                                 │                         │
+│                    │  P0_TXOP(38)◄───────────────────┼─────────────────────────┤
+│                    │  P0_TXON(37)◄───────────────────┼─────────────────────────┤
+│                    │  P0_RXIP(36)◄───────────────────┼─────────────────────────┤
+│                    │  P0_RXIN(35)◄───────────────────┼─────────────────────────┤
+│                    │                                 │                         │
+│                    │  P1_TXOP(23)────────────────────┼─────────────────────────┤
+│                    │  P1_TXON(24)────────────────────┼─────────────────────────┤
+│                    │  P1_RXIP(25)────────────────────┼─────────────────────────┤
+│                    │  P1_RXIN(26)────────────────────┼─────────────────────────┤
+│                    │                                 │                         │
+│                    │  SPI_CLK(43)────────────────────┼─────────────────────────┤
+│                    │  SPI_MOSI(47)───────────────────┼─────────────────────────┤
+│                    │  SPI_MISO(6)────────────────────┼─────────────────────────┤
+│                    │  SPI_CS(64)─────────────────────┼─────────────────────────┤
+│                    │                                 │                         │
+│                    │  I2C_SDA(63)────────────────────┼─────────────────────────┤
+│                    │  I2C_SCL(62)────────────────────┼─────────────────────────┤
+│                    │                                 │                         │
+│                    │  XTAL_IN(31)◄───────────────────┼─────────────────────────┤
+│                    │  XTAL_OUT(30)◄──────────────────┼─────────────────────────┤
+│                    │                                 │                         │
+│                    │  DIO_1(42)──────────────────────┼─────────────────────────┤
+│                    │  DIO_2(48)──────────────────────┼─────────────────────────┤
+│                    │  INT/RST(51)────────────────────┼─────────────────────────┤
+│                    │                                 │                         │
+│                    │  LED_RUN(19)────────────────────┼─────────────────────────┤
+│                    │  LED_ERR(20)────────────────────┼─────────────────────────┤
+│                    │                                 │                         │
+│                    │  ADDR_0(60)─────────────────────┼─────────────────────────┤
+│                    │  ADDR_1(53)─────────────────────┼─────────────────────────┤
+│                    │  ADDR_2(67)─────────────────────┼─────────────────────────┤
+│                    │  ADDR_3(69)─────────────────────┼─────────────────────────┤
+│                    │                                 │                         │
+│                    │  SWD_CLK(43)────────────────────┼─────────────────────────┤
+│                    │  SWD_DIO(47)────────────────────┼─────────────────────────┤
+│                    │  UART_TX(78)────────────────────┼─────────────────────────┤
+│                    │  UART_RX(6)─────────────────────┼─────────────────────────┤
+│                    │  NRST(57)───────────────────────┼─────────────────────────┤
+│                    │  TDI(60)────────────────────────┼─────────────────────────┤
+│                    │  TDO(53)────────────────────────┼─────────────────────────┤
+│                    │                                 │                         │
+│                    │  VCC pins: Multiple 3.3V        │                         │
+│                    │  GND pins: Multiple GND         │                         │
+│                    └─────────────────────────────────┘                         │
+│                                                                                 │
+│  ┌─────┐      ┌─────┐      ┌─────┐      ┌─────┐                               │
+│  │Y1   │      │C11  │      │C12  │      │U2   │                               │
+│  │25MHz│      │18pF │      │18pF │      │EEPROM│                              │
+│  │Crystal│    │C0G  │      │C0G  │      │24LC64│                              │
+│  │     │      │     │      │     │      │     │                               │
+│  │1────┼──────┼─────┼──────┼─────┼──────┼─────┤                               │
+│  │2────┼──────┼─────┼──────┼─────┼──────┼─────┤                               │
+│  └─────┘      └─────┘      └─────┘      └─────┘                               │
+│     │            │            │            │                                   │
+│     ▼            ▼            ▼            ▼                                   │
+│  ┌─────┐      ┌─────┐      ┌─────┐      ┌─────┐                               │
+│  │R1   │      │R2   │      │R3   │      │C4   │                               │
+│  │2.2kΩ│      │10kΩ │      │10kΩ │      │100nF│                               │
+│  │I2C  │      │WP   │      │FB   │      │SS   │                               │
+│  └─────┘      └─────┘      └─────┘      └─────┘                               │
+│                                                                                 │
+│  ┌─────┐      ┌─────┐      ┌─────┐      ┌─────┐                               │
+│  │F1   │      │D1   │      │D2   │      │U3   │                               │
+│  │Fuse │      │TVS  │      │Schottky│    │TPS54331│                            │
+│  │0.75A│      │28V  │      │40V   │     │Regulator│                           │
+│  │     │      │     │      │     │      │     │                               │
+│  │1────┼──────┼─────┼──────┼─────┼──────┼─────┤                               │
+│  │2────┼──────┼─────┼──────┼─────┼──────┼─────┤                               │
+│  └─────┘      └─────┘      └─────┘      └─────┘                               │
+│     │            │            │            │                                   │
+│     ▼            ▼            ▼            ▼                                   │
+│  ┌─────┐      ┌─────┐      ┌─────┐      ┌─────┐                               │
+│  │L1   │      │C1   │      │C2   │      │C5   │                               │
+│  │22μH │      │220μF│      │220μF│      │100nF│                               │
+│  │3.2A │      │Tantalum│    │Tantalum│    │COMP │                               │
+│  └─────┘      └─────┘      └─────┘      └─────┘                               │
+│     │            │            │            │                                   │
+│     ▼            ▼            ▼            ▼                                   │
+│  ┌─────┐      ┌─────┐      ┌─────┐      ┌─────┐                               │
+│  │C3   │      │C6   │      │C7   │      │C8   │                               │
+│  │100nF│      │100nF│      │100nF│      │100nF│                               │
+│  │Decoup│     │Decoup│     │Decoup│     │Decoup│                               │
+│  └─────┘      └─────┘      └─────┘      └─────┘                               │
+│                                                                                 │
+│  ┌─────┐      ┌─────┐      ┌─────┐      ┌─────┐                               │
+│  │C9   │      │C10  │      │J3   │      │J4   │                               │
+│  │10μF │      │10μF │      │JST  │      │JST  │                               │
+│  │Bulk │      │Bulk │      │XH-2 │      │XH-14│                               │
+│  │     │      │     │      │     │      │     │                               │
+│  │1────┼──────┼─────┼──────┼─────┼──────┼─────┤                               │
+│  │2────┼──────┼─────┼──────┼─────┼──────┼─────┤                               │
+│  └─────┘      └─────┘      └─────┘      └─────┘                               │
+│     │            │            │            │                                   │
+│     ▼            ▼            ▼            ▼                                   │
+│  ┌─────┐      ┌─────┐      ┌─────┐      ┌─────┐                               │
+│  │J5   │      │J6   │      │SW1  │      │     │                               │
+│  │SWD  │      │EEPROM│     │DIP  │      │     │                               │
+│  │2x5  │      │2x4  │      │8pos │      │     │                               │
+│  └─────┘      └─────┘      └─────┘      └─────┘                               │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+```
+
+## BOTTOM SIDE LAYOUT
+```
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                          ESC BOARD BOTTOM SIDE                                  │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                 │
+│                    ┌─────────────────────────────────┐                         │
+│                    │        STATUS LED ARRAY         │                         │
+│                    │                                 │                         │
+│                    │  ┌─────┐  ┌─────┐  ┌─────┐     │                         │
+│                    │  │D3   │  │D4   │  │D5   │     │                         │
+│                    │  │Red  │  │Yellow│  │Blue │     │                         │
+│                    │  │INIT │  │PREOP│  │SAFEOP│     │                         │
+│                    │  └─────┘  └─────┘  └─────┘     │                         │
+│                    │     │        │        │         │                         │
+│                    │     ▼        ▼        ▼         │                         │
+│                    │  ┌─────┐  ┌─────┐  ┌─────┐     │                         │
+│                    │  │R8   │  │R9   │  │R10  │     │                         │
+│                    │  │1kΩ  │  │1kΩ  │  │1kΩ  │     │                         │
+│                    │  └─────┘  └─────┘  └─────┘     │                         │
+│                    │                                 │                         │
+│                    │  ┌─────┐  ┌─────┐              │                         │
+│                    │  │D6   │  │D7   │              │                         │
+│                    │  │Green│  │White│              │                         │
+│                    │  │OP   │  │POWER│              │                         │
+│                    │  └─────┘  └─────┘              │                         │
+│                    │     │        │                  │                         │
+│                    │     ▼        ▼                  │                         │
+│                    │  ┌─────┐  ┌─────┐              │                         │
+│                    │  │R11  │  │R12  │              │                         │
+│                    │  │1kΩ  │  │1kΩ  │              │                         │
+│                    │  └─────┘  └─────┘              │                         │
+│                    └─────────────────────────────────┘                         │
+│                                                                                 │
+│  ┌─────┐      ┌─────┐      ┌─────┐      ┌─────┐                               │
+│  │D8   │      │D9   │      │D10  │      │D11  │                               │
+│  │ESD  │      │ESD  │      │ESD  │      │ESD  │                               │
+│  │SPI_CLK│    │SPI_MOSI│   │SPI_MISO│   │SPI_CS│                               │
+│  │3.3V │      │3.3V │      │3.3V │      │3.3V │                               │
+│  └─────┘      └─────┘      └─────┘      └─────┘                               │
+│     │            │            │            │                                   │
+│     ▼            ▼            ▼            ▼                                   │
+│  ┌─────┐      ┌─────┐      ┌─────┐      ┌─────┐                               │
+│  │GND  │      │GND  │      │GND  │      │GND  │                               │
+│  │Plane│      │Plane│      │Plane│      │Plane│                               │
+│  │Layer│      │Layer│      │Layer│      │Layer│                               │
+│  │2&6  │      │2&6  │      │2&6  │      │2&6  │                               │
+│  └─────┘      └─────┘      └─────┘      └─────┘                               │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+```
+
+## KEY CONNECTIONS MATRIX
+```
+COMPONENT    PIN    CONNECTS TO        SIGNAL NAME
+─────────    ───    ───────────        ───────────
+J1           1      R4.1               TX+
+J1           2      R4.2               TX-
+J1           3      R5.1               RX+
+J1           6      R5.2               RX-
+J1           S      GND                Shield
+
+J2           1      U1.38              P0_TXOP
+J2           2      U1.37              P0_TXON
+J2           3      U1.36              P0_RXIP
+J2           6      U1.35              P0_RXIN
+J2           S      GND                Shield
+
+J3           1      F1.1, D2.1         +24V
+J3           2      GND                GND
+
+J4           1      R4.1               TX+ (EtherCAT)
+J4           2      R4.2               TX- (EtherCAT)
+J4           3      R5.1               RX+ (EtherCAT)
+J4           4      R5.2               RX- (EtherCAT)
+J4           5      GND                GND (EtherCAT shield)
+J4           6      GND                GND (Signal return)
+J4           7      U1.43, D8.1        SPI_CLK
+J4           8      U1.47, D9.1        SPI_MOSI
+J4           9      U1.6, D10.1        SPI_MISO
+J4           10     U1.64, D11.1       SPI_CS
+J4           11     F1.2               +24V Out
+J4           12     L1.2               +3.3V Out
+J4           13     U1.42              DIO_1
+J4           14     U1.48              DIO_2
+
+U1           6      J4.9, J5.4        SPI_MISO, UART_RX
+U1           19     D3.1, D5.1, D7.1  LED_RUN
+U1           20     D4.1, D6.1        LED_ERR
+U1           23     R4.1              P1_TXOP
+U1           24     R4.2              P1_TXON
+U1           25     R5.1              P1_RXIP
+U1           26     R5.2              P1_RXIN
+U1           30     Y1.2              XSCO
+U1           31     Y1.1              XSCI
+U1           35     J2.6              P0_RXIN
+U1           36     J2.3              P0_RXIP
+U1           37     J2.2              P0_TXON
+U1           38     J2.1              P0_TXOP
+U1           42     J4.13             DIO_1
+U1           43     J4.7, J5.1        SPI_CLK, SWD_CLK
+U1           47     J4.8, J5.2        SPI_MOSI, SWD_DIO
+U1           48     J4.14             DIO_2
+U1           51     J5.11             INT/RST
+U1           53     J5.10, SW1.2      TDO, ADDR_1
+U1           57     J5.7              NRST
+U1           60     J5.9, SW1.1       TDI, ADDR_0
+U1           62     U2.6, J6.2        I2C_SCL
+U1           63     U2.5, J6.1        I2C_SDA
+U1           64     J4.10             SPI_CS
+U1           67     SW1.3             ADDR_2
+U1           69     SW1.4             ADDR_3
+U1           78     J5.3              UART_TX
+```

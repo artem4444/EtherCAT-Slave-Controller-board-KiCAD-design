@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART '1812L075_24DR'
+CLASS = DISCRETE
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "LITTELFUSE", "1812L075/24DR" (!) = "", "1812L010DR", "Other", "576-1812L075/24DR", "https://www.mouser.co.uk/ProductDetail/Littelfuse/1812L075-24DR?qs=PWhpLWeW8wcogHUDToVN2w%3D%3D", "PTC 24V POLYFUSE SURF MOUNT 1812 .750A", "http://www.littelfuse.com/~/media/electronics/datasheets/resettable_ptcs/littelfuse_ptc_1812l_datasheet.pdf.pdf", "1.25 mm"
+END_PART
+
+END.

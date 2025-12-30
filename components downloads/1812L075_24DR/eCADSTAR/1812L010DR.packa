@@ -1,0 +1,13 @@
+(unit MM)
+
+(package "1812L075_24DR"
+    (type UNDEF)
+    (uver 2)
+    (cuser "SamacSys")
+    (uuser "SamacSys")
+    (utime 2021-04-28-09:58:04)
+    (mountForm default
+        (footprintRef "1812L010DR")
+        (spec "System")
+    )
+)

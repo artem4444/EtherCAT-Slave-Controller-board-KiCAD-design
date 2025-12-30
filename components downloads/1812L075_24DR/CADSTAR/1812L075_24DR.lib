@@ -1,0 +1,16 @@
+.1812L075_24DR :1 ;PTC 24V POLYFUSE SURF MOUNT 1812 .750A
+"1812L010DR"
+*STM F
+*NGS
+*PLB 1="1" 2="2"
+*MXP 2
+*DFN 1812L075_24DR
+~!Mouser Part Number (576-1812L075/24DR)
+~!Link Mouser Price/Stock (https://www.mouser.co.uk/ProductDetail/Littelfuse/1812L075-24DR?qs=PWhpLWeW8wcogHUDToVN2w%3D%3D)
+~!Manufacturer_Name (LITTELFUSE)
+~!Manufacturer_Part_Number (1812L075/24DR)
+~!Link Datasheet (http://www.littelfuse.com/~/media/electronics/datasheets/resettable_ptcs/littelfuse_ptc_1812l_datasheet.pdf.pdf)
+~!Height (1.25mm)
+~!3D_Model (1812L075_24DR)
+"1812L075_24DR"
+1.1!U 2.1!U 

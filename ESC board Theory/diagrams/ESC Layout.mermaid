@@ -1,0 +1,236 @@
+graph TD
+    %% External Connectors
+    J1["RJ45 J1<br/>EtherCAT IN<br/>Pin 1: TX+<br/>Pin 2: TX-<br/>Pin 3: RX+<br/>Pin 6: RX-<br/>Shield: GND"]
+    J2["RJ45 J2<br/>EtherCAT OUT<br/>Pin 1: TX+<br/>Pin 2: TX-<br/>Pin 3: RX+<br/>Pin 6: RX-<br/>Shield: GND"]
+    J3["JST XH-2 J3<br/>Power Input<br/>Pin 1: +24V<br/>Pin 2: GND"]
+    J4["JST XH-12 J4<br/>Module Interface<br/>Pin 1: SPI_CLK<br/>Pin 2: SPI_MOSI<br/>Pin 3: SPI_MISO<br/>Pin 4: SPI_CS<br/>Pin 5: +24V Out<br/>Pin 6: +24V Out<br/>Pin 7: +3.3V Out<br/>Pin 8: GND<br/>Pin 9: DIO_1<br/>Pin 10: DIO_2<br/>Pin 11: INT/RST<br/>Pin 12: Reserved"]
+    
+    %% Main Controller
+    U1["AX58100LT U1<br/>EtherCAT ESC Controller<br/>LQFP-144 Package<br/>Pin 23: P1_TXOP<br/>Pin 24: P1_TXON<br/>Pin 25: P1_RXIP<br/>Pin 26: P1_RXIN<br/>Pin 35: P0_RXIN<br/>Pin 36: P0_RXIP<br/>Pin 37: P0_TXON<br/>Pin 38: P0_TXOP<br/>Pin 43: SPI_CLK (MSCLK)<br/>Pin 47: SPI_MOSI (MMOSI)<br/>Pin 6: SPI_MISO (MISO)<br/>Pin 64: SPI_CS (SCLK)<br/>Pin 63: I2C_SDA<br/>Pin 62: I2C_SCL<br/>Pin 31: XTAL_IN (XSCI)<br/>Pin 30: XTAL_OUT (XSCO)<br/>Pin 43: SWD_CLK (MSCLK)<br/>Pin 47: SWD_DIO (MMOSI)<br/>Pin 78: UART_TX (MOSI)<br/>Pin 6: UART_RX (MISO)<br/>Pin 57: NRST (RSTN)<br/>Pin 60: TDI (MSS[0])<br/>Pin 53: TDO (MSS[1])<br/>Pin 60,53,67,69: ADDR_0-3<br/>Pin 42: DIO_1 (PULB)<br/>Pin 48: DIO_2 (PULAB)<br/>Pin 51: INT_RST (MINT)<br/>Pin 19: INIT_LED (LED_RUN)<br/>Pin 20: PREOP_LED (LED_ERR)<br/>Pin 19: SAFEOP_LED (LED_RUN)<br/>Pin 20: OP_LED (LED_ERR)<br/>Pin 19: POWER_LED (LED_RUN)"]
+    
+    %% Power Management
+    F1["Resettable Fuse F1<br/>1812L075/24DR<br/>Pin 1: +24V Input<br/>Pin 2: Protected 24V"]
+    D1["TVS Diode D1<br/>SMAJ28CA<br/>Pin 1: Protected 24V<br/>Pin 2: GND"]
+    D2["Schottky Diode D2<br/>B340A-13-F<br/>Pin 1: +24V Input<br/>Pin 2: GND"]
+    U3["Power Regulator U3<br/>TPS54331DDA<br/>Pin 1: VIN (24V)<br/>Pin 2: EN (3.3V)<br/>Pin 3: SS (Soft Start)<br/>Pin 4: FB (Feedback)<br/>Pin 5: COMP (Compensation)<br/>Pin 6: GND<br/>Pin 7: SW (Switch Output)<br/>Pin 8: VIN (24V)<br/>EPAD: GND (Thermal)"]
+    L1["Power Inductor L1<br/>22μH, 3.2A<br/>Pin 1: SW Input<br/>Pin 2: 3.3V Output"]
+    C1["Output Cap C1<br/>220μF Tantalum<br/>Pin 1: 3.3V<br/>Pin 2: GND"]
+    C2["Output Cap C2<br/>220μF Tantalum<br/>Pin 1: 3.3V<br/>Pin 2: GND"]
+    
+    %% Ethernet Termination
+    R4["Termination R4<br/>100Ω ±1%<br/>Pin 1: TX+ Input<br/>Pin 2: TX- Input"]
+    R5["Termination R5<br/>100Ω ±1%<br/>Pin 1: RX+ Input<br/>Pin 2: RX- Input"]
+    
+    %% Clock & Memory
+    Y1["25MHz Crystal Y1<br/>HC-49S Package<br/>Pin 1: XTAL_IN<br/>Pin 2: XTAL_OUT"]
+    C11["Load Cap C11<br/>18pF C0G<br/>Pin 1: XTAL_IN<br/>Pin 2: GND"]
+    C12["Load Cap C12<br/>18pF C0G<br/>Pin 1: XTAL_OUT<br/>Pin 2: GND"]
+    U2["EEPROM U2<br/>24LC64-I/SN<br/>Pin 1: A0 (GND)<br/>Pin 2: A1 (GND)<br/>Pin 3: A2 (GND)<br/>Pin 4: VSS (GND)<br/>Pin 5: SDA (I2C)<br/>Pin 6: SCL (I2C)<br/>Pin 7: WP (Write Protect)<br/>Pin 8: VCC (3.3V)"]
+    R1["I2C Pull-up R1<br/>2.2kΩ<br/>Pin 1: SDA<br/>Pin 2: 3.3V"]
+    R2["Write Protect R2<br/>10kΩ<br/>Pin 1: WP<br/>Pin 2: 3.3V"]
+    
+    %% Development Interfaces
+    J5["SWD/JTAG J5<br/>2x5 Header<br/>Pin 1: SWD_CLK<br/>Pin 2: SWD_DIO<br/>Pin 3: UART_TX<br/>Pin 4: UART_RX<br/>Pin 5: GND<br/>Pin 6: 3.3V<br/>Pin 7: NRST<br/>Pin 8: GND<br/>Pin 9: TDI<br/>Pin 10: TDO"]
+    J6["EEPROM Prog J6<br/>2x4 Header<br/>Pin 1: SDA<br/>Pin 2: SCL<br/>Pin 3: 3.3V<br/>Pin 4: GND<br/>Pin 5: WP<br/>Pin 6: GND<br/>Pin 7: 3.3V<br/>Pin 8: GND"]
+    SW1["DIP Switch SW1<br/>8-Position<br/>Pin 1: ADDR_0<br/>Pin 2: ADDR_1<br/>Pin 3: ADDR_2<br/>Pin 4: ADDR_3<br/>Pin 5: ADDR_4<br/>Pin 6: ADDR_5<br/>Pin 7: ADDR_6<br/>Pin 8: ADDR_7"]
+    
+    %% Status LEDs (Bottom Side)
+    D3["INIT LED D3<br/>Red 0603<br/>Pin 1: INIT_LED<br/>Pin 2: Current Limit"]
+    D4["PREOP LED D4<br/>Yellow 0603<br/>Pin 1: PREOP_LED<br/>Pin 2: Current Limit"]
+    D5["SAFEOP LED D5<br/>Blue 0603<br/>Pin 1: SAFEOP_LED<br/>Pin 2: Current Limit"]
+    D6["OP LED D6<br/>Green 0603<br/>Pin 1: OP_LED<br/>Pin 2: Current Limit"]
+    D7["POWER LED D7<br/>White 0603<br/>Pin 1: POWER_LED<br/>Pin 2: Current Limit"]
+    R8["LED Resistor R8<br/>1kΩ<br/>Pin 1: D3 Current Limit<br/>Pin 2: GND"]
+    R9["LED Resistor R9<br/>1kΩ<br/>Pin 1: D4 Current Limit<br/>Pin 2: GND"]
+    R10["LED Resistor R10<br/>1kΩ<br/>Pin 1: D5 Current Limit<br/>Pin 2: GND"]
+    R11["LED Resistor R11<br/>1kΩ<br/>Pin 1: D6 Current Limit<br/>Pin 2: GND"]
+    R12["LED Resistor R12<br/>1kΩ<br/>Pin 1: D7 Current Limit<br/>Pin 2: GND"]
+    
+    %% ESD Protection (Bottom Side)
+    D8["ESD Protection D8<br/>PESD3V3S1UL<br/>Pin 1: SPI_CLK<br/>Pin 2: GND"]
+    D9["ESD Protection D9<br/>PESD3V3S1UL<br/>Pin 1: SPI_MOSI<br/>Pin 2: GND"]
+    D10["ESD Protection D10<br/>PESD3V3S1UL<br/>Pin 1: SPI_MISO<br/>Pin 2: GND"]
+    D11["ESD Protection D11<br/>PESD3V3S1UL<br/>Pin 1: SPI_CS<br/>Pin 2: GND"]
+    
+    %% Power Feedback
+    R3["Feedback R3<br/>10kΩ<br/>Pin 1: FB<br/>Pin 2: 3.3V"]
+    C4["Soft Start C4<br/>100nF<br/>Pin 1: SS<br/>Pin 2: GND"]
+    C5["Compensation C5<br/>100nF<br/>Pin 1: COMP<br/>Pin 2: GND"]
+    
+    %% Decoupling Capacitors
+    C3["Decoupling C3<br/>100nF<br/>Pin 1: VCC_1<br/>Pin 2: GND"]
+    C6["Decoupling C6<br/>100nF<br/>Pin 1: VCC_2<br/>Pin 2: GND"]
+    C7["Decoupling C7<br/>100nF<br/>Pin 1: VCC_3<br/>Pin 2: GND"]
+    C8["Decoupling C8<br/>100nF<br/>Pin 1: VCC_4<br/>Pin 2: GND"]
+    C9["Bulk Decoupling C9<br/>10μF<br/>Pin 1: VCC_5<br/>Pin 2: GND"]
+    C10["Bulk Decoupling C10<br/>10μF<br/>Pin 1: VCC_6<br/>Pin 2: GND"]
+    
+    %% Ground Plane
+    GND["Ground Plane<br/>Layers 2 & 6<br/>Continuous Reference<br/>Thermal Management"]
+    
+    %% ETHERNET CONNECTIONS
+    J1 -->|"Pin 1 → Pin 1"| R4
+    J1 -->|"Pin 2 → Pin 2"| R4
+    J1 -->|"Pin 3 → Pin 1"| R5
+    J1 -->|"Pin 6 → Pin 2"| R5
+    J1 -->|"Shield → GND"| GND
+    
+    J2 -->|"Pin 1 → Pin 38"| U1
+    J2 -->|"Pin 2 → Pin 37"| U1
+    J2 -->|"Pin 3 → Pin 36"| U1
+    J2 -->|"Pin 6 → Pin 35"| U1
+    J2 -->|"Shield → GND"| GND
+    
+    R4 -->|"Pin 1 → Pin 23"| U1
+    R4 -->|"Pin 2 → Pin 24"| U1
+    R5 -->|"Pin 1 → Pin 25"| U1
+    R5 -->|"Pin 2 → Pin 26"| U1
+    
+    %% POWER CONNECTIONS
+    J3 -->|"Pin 1 → Pin 1"| F1
+    J3 -->|"Pin 2 → GND"| GND
+    F1 -->|"Pin 2 → Pin 1"| D1
+    F1 -->|"Pin 2 → Pin 1,8"| U3
+    D1 -->|"Pin 2 → GND"| GND
+    D2 -->|"Pin 1 → +24V"| F1
+    D2 -->|"Pin 2 → GND"| GND
+    
+    U3 -->|"Pin 7 → Pin 1"| L1
+    L1 -->|"Pin 2 → Pin 1"| C1
+    L1 -->|"Pin 2 → Pin 1"| C2
+    C1 -->|"Pin 2 → GND"| GND
+    C2 -->|"Pin 2 → GND"| GND
+    
+    %% POWER DISTRIBUTION
+    L1 -->|"Pin 2 → 3.3V Plane"| U1
+    L1 -->|"Pin 2 → 3.3V Plane"| U2
+    L1 -->|"Pin 2 → 3.3V Plane"| Y1
+    L1 -->|"Pin 2 → 3.3V Plane"| R1
+    L1 -->|"Pin 2 → 3.3V Plane"| R2
+    L1 -->|"Pin 2 → 3.3V Plane"| J5
+    L1 -->|"Pin 2 → 3.3V Plane"| J6
+    L1 -->|"Pin 2 → 3.3V Plane"| D3
+    L1 -->|"Pin 2 → 3.3V Plane"| D4
+    L1 -->|"Pin 2 → 3.3V Plane"| D5
+    L1 -->|"Pin 2 → 3.3V Plane"| D6
+    L1 -->|"Pin 2 → 3.3V Plane"| D7
+    
+    %% MODULE INTERFACE CONNECTIONS
+    J4 -->|"Pin 1 → Pin 43"| U1
+    J4 -->|"Pin 2 → Pin 47"| U1
+    J4 -->|"Pin 3 → Pin 6"| U1
+    J4 -->|"Pin 4 → Pin 64"| U1
+    J4 -->|"Pin 5,6 → +24V Out"| F1
+    J4 -->|"Pin 7 → +3.3V Out"| L1
+    J4 -->|"Pin 8 → GND"| GND
+    J4 -->|"Pin 9 → Pin 42"| U1
+    J4 -->|"Pin 10 → Pin 48"| U1
+    J4 -->|"Pin 11 → Pin 51"| U1
+    
+    %% ESD PROTECTION
+    J4 -->|"Pin 1 → Pin 1"| D8
+    J4 -->|"Pin 2 → Pin 1"| D9
+    J4 -->|"Pin 3 → Pin 1"| D10
+    J4 -->|"Pin 4 → Pin 1"| D11
+    D8 -->|"Pin 2 → GND"| GND
+    D9 -->|"Pin 2 → GND"| GND
+    D10 -->|"Pin 2 → GND"| GND
+    D11 -->|"Pin 2 → GND"| GND
+    
+    %% CLOCK CONNECTIONS
+    Y1 -->|"Pin 1 → Pin 31"| U1
+    Y1 -->|"Pin 2 → Pin 30"| U1
+    C11 -->|"Pin 1 → Pin 1"| Y1
+    C11 -->|"Pin 2 → GND"| GND
+    C12 -->|"Pin 1 → Pin 2"| Y1
+    C12 -->|"Pin 2 → GND"| GND
+    
+    %% MEMORY CONNECTIONS
+    U2 -->|"Pin 1,2,3,4 → GND"| GND
+    U2 -->|"Pin 5 → Pin 63"| U1
+    U2 -->|"Pin 6 → Pin 62"| U1
+    U2 -->|"Pin 7 → Pin 1"| R2
+    U2 -->|"Pin 8 → 3.3V"| L1
+    R1 -->|"Pin 1 → Pin 5"| U2
+    R1 -->|"Pin 2 → 3.3V"| L1
+    R2 -->|"Pin 2 → 3.3V"| L1
+    
+    %% DEVELOPMENT INTERFACES
+    J5 -->|"Pin 1 → Pin 43"| U1
+    J5 -->|"Pin 2 → Pin 47"| U1
+    J5 -->|"Pin 3 → Pin 78"| U1
+    J5 -->|"Pin 4 → Pin 6"| U1
+    J5 -->|"Pin 5,8 → GND"| GND
+    J5 -->|"Pin 6 → 3.3V"| L1
+    J5 -->|"Pin 7 → Pin 57"| U1
+    J5 -->|"Pin 9 → Pin 60"| U1
+    J5 -->|"Pin 10 → Pin 53"| U1
+    
+    J6 -->|"Pin 1 → Pin 5"| U2
+    J6 -->|"Pin 2 → Pin 6"| U2
+    J6 -->|"Pin 3,7 → 3.3V"| L1
+    J6 -->|"Pin 4,6,8 → GND"| GND
+    J6 -->|"Pin 5 → Pin 7"| U2
+    
+    SW1 -->|"Pin 1-8 → Pin 60,53,67,69"| U1
+    
+    %% STATUS LED CONNECTIONS
+    U1 -->|"Pin 19 → Pin 1"| D3
+    U1 -->|"Pin 20 → Pin 1"| D4
+    U1 -->|"Pin 19 → Pin 1"| D5
+    U1 -->|"Pin 20 → Pin 1"| D6
+    U1 -->|"Pin 19 → Pin 1"| D7
+    D3 -->|"Pin 2 → Pin 1"| R8
+    D4 -->|"Pin 2 → Pin 1"| R9
+    D5 -->|"Pin 2 → Pin 1"| R10
+    D6 -->|"Pin 2 → Pin 1"| R11
+    D7 -->|"Pin 2 → Pin 1"| R12
+    R8 -->|"Pin 2 → GND"| GND
+    R9 -->|"Pin 2 → GND"| GND
+    R10 -->|"Pin 2 → GND"| GND
+    R11 -->|"Pin 2 → GND"| GND
+    R12 -->|"Pin 2 → GND"| GND
+    
+    %% POWER SUPPLY FEEDBACK
+    U3 -->|"Pin 4 → Pin 1"| R3
+    R3 -->|"Pin 2 → 3.3V"| L1
+    U3 -->|"Pin 3 → Pin 1"| C4
+    U3 -->|"Pin 5 → Pin 1"| C5
+    C4 -->|"Pin 2 → GND"| GND
+    C5 -->|"Pin 2 → GND"| GND
+    
+    %% DECOUPLING CONNECTIONS
+    U1 -->|"VCC_1 → Pin 1"| C3
+    U1 -->|"VCC_2 → Pin 1"| C6
+    U1 -->|"VCC_3 → Pin 1"| C7
+    U1 -->|"VCC_4 → Pin 1"| C8
+    U1 -->|"VCC_5 → Pin 1"| C9
+    U1 -->|"VCC_6 → Pin 1"| C10
+    C3 -->|"Pin 2 → GND"| GND
+    C6 -->|"Pin 2 → GND"| GND
+    C7 -->|"Pin 2 → GND"| GND
+    C8 -->|"Pin 2 → GND"| GND
+    C9 -->|"Pin 2 → GND"| GND
+    C10 -->|"Pin 2 → GND"| GND
+    
+    %% ALL GROUND CONNECTIONS
+    U1 -->|"All GND pins → GND"| GND
+    U3 -->|"Pin 6, EPAD → GND"| GND
+    U2 -->|"Pin 4 → GND"| GND
+    Y1 -->|"Case → GND"| GND
+    J5 -->|"Pin 5,8 → GND"| GND
+    J6 -->|"Pin 4,6,8 → GND"| GND
+    SW1 -->|"Common → GND"| GND
+    
+    %% STYLING
+    classDef connector fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef controller fill:#f3e5f5,stroke:#4a148c,stroke-width:3px
+    classDef power fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    classDef passive fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px
+    classDef ground fill:#424242,stroke:#000000,stroke-width:2px,color:#ffffff
+    
+    class J1,J2,J3,J4,J5,J6 connector
+    class U1 controller
+    class F1,D1,D2,U3,L1,C1,C2,R3,C4,C5 power
+    class R4,R5,Y1,C11,C12,U2,R1,R2,SW1,D3,D4,D5,D6,D7,R8,R9,R10,R11,R12,D8,D9,D10,D11,C3,C6,C7,C8,C9,C10 passive
+    class GND ground

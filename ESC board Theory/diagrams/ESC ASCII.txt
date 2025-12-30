@@ -1,0 +1,242 @@
+# ESC Board ASCII Layout (60mm × 60mm)
+
+## TOP SIDE LAYOUT
+```
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           ESC BOARD TOP SIDE (60mm × 60mm)                    │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                 │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │                        CENTRAL CONTROLLER AREA                         │   │
+│  │                                                                         │   │
+│  │                    ┌─────────────────────────┐                         │   │
+│  │                    │        [U1] AX58100     │                         │   │
+│  │                    │    EtherCAT Controller  │                         │   │
+│  │                    │     LQFP-144 Package    │                         │   │
+│  │                    │      (20mm × 20mm)      │                         │   │
+│  │                    │   144 pins, 3.3V, 200mA │                         │   │
+│  │                    │  Integrated 2 Fast ETH  │                         │   │
+│  │                    └─────────────────────────┘                         │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐                    ┌─────────┐                             │   │
+│  │  │[Y1] 25MHz│                    │[U2] EEPROM│                           │   │
+│  │  │ Crystal │                    │ 24LC64  │                             │   │
+│  │  │HC-49S   │                    │ SOIC-8  │                             │   │
+│  │  │18pF load│                    │ I2C, 8KB│                             │   │
+│  │  └─────────┘                    └─────────┘                             │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐                   │   │
+│  │  │[C11] 18pF│  │[C12] 18pF│  │[R1] 2.2k│  │[R2] 2.2k│                   │   │
+│  │  │Crystal  │  │Crystal  │  │I2C Pull │  │I2C Pull │                   │   │
+│  │  │Load Cap │  │Load Cap │  │Up       │  │Up       │                   │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘                   │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐     │   │
+│  │  │[C3] 100nF│  │[C4] 100nF│  │[C5] 100nF│  │[C6] 100nF│  │[C7] 100nF│     │   │
+│  │  │Decoupling│  │Decoupling│  │Decoupling│  │Decoupling│  │Decoupling│     │   │
+│  │  │Cap       │  │Cap       │  │Cap       │  │Cap       │  │Cap       │     │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘  └─────────┘     │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐                   │   │
+│  │  │[C8] 100nF│  │[C9] 10μF │  │[C10] 10μF│  │[R3] 10k │                   │   │
+│  │  │Decoupling│  │Bulk     │  │Bulk     │  │Write    │                   │   │
+│  │  │Cap       │  │Decoupling│  │Decoupling│  │Protect  │                   │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘                   │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                 │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │                        POWER MANAGEMENT AREA                           │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐                   │   │
+│  │  │[U3] TPS │  │[L1] 22μH│  │[C1] 220μF│  │[C2] 220μF│                   │   │
+│  │  │54331DDA │  │Inductor │  │Tantalum │  │Tantalum │                   │   │
+│  │  │Power    │  │3.2A,    │  │10V,     │  │10V,     │                   │   │
+│  │  │Regulator│  │76mΩ DCR │  │<100mΩ   │  │<100mΩ   │                   │   │
+│  │  │24V→3.3V │  │1812 Pkg │  │ESR      │  │ESR      │                   │   │
+│  │  │3A Max   │  │         │  │7343 Pkg │  │7343 Pkg │                   │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘                   │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐                   │   │
+│  │  │[F1] 0.75A│  │[D1] TVS │  │[D2] Schott│  │[R4] 100Ω│                   │   │
+│  │  │Resettable│  │SMAJ28CA │  │B340A-13F│  │ETH Term │                   │   │
+│  │  │Fuse      │  │28V, 400W│  │40V, 3A  │  │TX+/-    │                   │   │
+│  │  │1812 Pkg  │  │SMA Pkg  │  │SMA Pkg  │  │0603 Pkg │                   │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘                   │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐                   │   │
+│  │  │[R5] 100Ω│  │[R6] 100Ω│  │[R7] 100Ω│  │[R8] 1kΩ │                   │   │
+│  │  │ETH Term │  │ETH Term │  │ETH Term │  │LED Limit│                   │   │
+│  │  │RX+/-    │  │RX+/-    │  │RX+/-    │  │0603 Pkg │                   │   │
+│  │  │0603 Pkg │  │0603 Pkg │  │0603 Pkg │  │         │                   │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘                   │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                 │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │                        CONNECTOR AREA                                  │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐                   │   │
+│  │  │[J3] JST │  │[J4] JST │  │[J5] Tag │  │[J6] EEP │                   │   │
+│  │  │XH-2     │  │XH-14    │  │Connect  │  │Header   │                   │   │
+│  │  │Power    │  │Module   │  │SWD/JTAG │  │I2C Prog │                   │   │
+│  │  │Input    │  │Interface│  │Debug    │  │8-pin    │                   │   │
+│  │  │2-pin    │  │14-pin   │  │10-pin   │  │2.54mm   │                   │   │
+│  │  │3.5mm    │  │2.54mm   │  │2.54mm   │  │pitch    │                   │   │
+│  │  │pitch    │  │pitch    │  │pitch    │  │         │                   │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘                   │   │
+│  │                                                                         │   │
+│  │  ┌─────────────────────────────────────────────────────────────────┐   │   │
+│  │  │                    [SW1] DIP Switch                            │   │   │
+│  │  │                  8-Position Switch                             │   │   │
+│  │  │                Node Address Config                             │   │   │
+│  │  │                16 pins, 2.54mm pitch                           │   │   │
+│  │  └─────────────────────────────────────────────────────────────────┘   │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+```
+
+## BOTTOM SIDE LAYOUT
+```
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                          ESC BOARD BOTTOM SIDE (60mm × 60mm)                  │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                 │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │                        STATUS LED ARRAY                                │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐     │   │
+│  │  │[D3] Red │  │[D4] Yel │  │[D5] Blue│  │[D6] Grn │  │[D7] Wht │     │   │
+│  │  │INIT     │  │PREOP    │  │SAFEOP   │  │OP       │  │Power    │     │   │
+│  │  │State    │  │State    │  │State    │  │State    │  │Status   │     │   │
+│  │  │3.3V, 3mA│  │3.3V, 3mA│  │3.3V, 3mA│  │3.3V, 3mA│  │3.3V, 3mA│     │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘  └─────────┘     │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐     │   │
+│  │  │[R9] 1kΩ │  │[R10] 1kΩ│  │[R11] 1kΩ│  │[R12] 1kΩ│  │[R13] 1kΩ│     │   │
+│  │  │LED      │  │LED      │  │LED      │  │LED      │  │LED      │     │   │
+│  │  │Current  │  │Current  │  │Current  │  │Current  │  │Current  │     │   │
+│  │  │Limit    │  │Limit    │  │Limit    │  │Limit    │  │Limit    │     │   │
+│  │  │0603 Pkg │  │0603 Pkg │  │0603 Pkg │  │0603 Pkg │  │0603 Pkg │     │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘  └─────────┘     │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                 │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │                        ESD PROTECTION AREA                             │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐                   │   │
+│  │  │[D8] ESD │  │[D9] ESD │  │[D10] ESD│  │[D11] ESD│                   │   │
+│  │  │PESD3V3S1│  │PESD3V3S1│  │PESD3V3S1│  │PESD3V3S1│                   │   │
+│  │  │SPI_CLK  │  │SPI_MOSI │  │SPI_MISO │  │SPI_CS   │                   │   │
+│  │  │Protection│  │Protection│  │Protection│  │Protection│                   │   │
+│  │  │3.3V, SOD│  │3.3V, SOD│  │3.3V, SOD│  │3.3V, SOD│                   │   │
+│  │  │323 Pkg  │  │323 Pkg  │  │323 Pkg  │  │323 Pkg  │                   │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘                   │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                 │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │                        TEST POINTS AREA                                │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐                   │   │
+│  │  │[TP1] 3.3V│  │[TP2] GND│  │[TP3] 24V│  │[TP4] ETH│                   │   │
+│  │  │Power    │  │Ground   │  │Power    │  │TX+      │                   │   │
+│  │  │Test     │  │Test     │  │Test     │  │Test     │                   │   │
+│  │  │Point    │  │Point    │  │Point    │  │Point    │                   │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘                   │   │
+│  │                                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐                   │   │
+│  │  │[TP5] ETH│  │[TP6] ETH│  │[TP7] ETH│  │[TP8] SPI│                   │   │
+│  │  │TX-      │  │RX+      │  │RX-      │  │CLK      │                   │   │
+│  │  │Test     │  │Test     │  │Test     │  │Test     │                   │   │
+│  │  │Point    │  │Point    │  │Point    │  │Point    │                   │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘                   │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+```
+
+## CONNECTION DETAILS
+
+### J4 (JST XH-14) Pin Assignments
+```
+Pin 1  → U1 Pin 23 (P1_TXOP) - TX+ (EtherCAT)
+Pin 2  → U1 Pin 24 (P1_TXON) - TX- (EtherCAT)
+Pin 3  → U1 Pin 25 (P1_RXIP) - RX+ (EtherCAT)
+Pin 4  → U1 Pin 26 (P1_RXIN) - RX- (EtherCAT)
+Pin 5  → Ground Plane (EtherCAT Shield)
+Pin 6  → Ground Plane (Signal Return)
+Pin 7  → U1 Pin 43 (SPI_CLK)
+Pin 8  → U1 Pin 47 (SPI_MOSI)
+Pin 9  → U1 Pin 6  (SPI_MISO)
+Pin 10 → U1 Pin 64 (SPI_CS)
+Pin 11 → F1 Pin 2  (+24V Out)
+Pin 12 → L1 Pin 2  (+3.3V Out)
+Pin 13 → U1 Pin 42 (DIO_1)
+Pin 14 → U1 Pin 48 (DIO_2)
+```
+
+### J3 (JST XH-2) Pin Assignments
+```
+Pin 1 → F1 Pin 1, D2 Pin 1 (+24V Input)
+Pin 2 → Ground Plane (GND)
+```
+
+### J5 (Tag-Connect) Pin Assignments
+```
+Pin 1  → U1 Pin 43 (SWD_CLK)
+Pin 2  → U1 Pin 47 (SWD_DIO)
+Pin 3  → U1 Pin 78 (UART_TX)
+Pin 4  → U1 Pin 6  (UART_RX)
+Pin 7  → U1 Pin 57 (NRST)
+Pin 9  → U1 Pin 60 (TDI)
+Pin 10 → U1 Pin 53 (TDO)
+Pin 11 → U1 Pin 51 (INT/RST)
+```
+
+### J6 (EEPROM Header) Pin Assignments
+```
+Pin 1 → U1 Pin 63 (I2C_SDA)
+Pin 2 → U1 Pin 62 (I2C_SCL)
+Pin 3 → Ground Plane (GND)
+Pin 4 → +3.3V Power Plane
+Pin 5 → Ground Plane (GND)
+Pin 6 → +3.3V Power Plane
+Pin 7 → Ground Plane (GND)
+Pin 8 → +3.3V Power Plane
+```
+
+### SW1 (DIP Switch) Pin Assignments
+```
+Pin 1  → U1 Pin 60 (ADDR_0)
+Pin 2  → U1 Pin 53 (ADDR_1)
+Pin 3  → U1 Pin 67 (ADDR_2)
+Pin 4  → U1 Pin 69 (ADDR_3)
+Pin 5  → Ground Plane (GND)
+Pin 6  → Ground Plane (GND)
+Pin 7  → Ground Plane (GND)
+Pin 8  → Ground Plane (GND)
+Pin 9  → Ground Plane (GND)
+Pin 10 → Ground Plane (GND)
+Pin 11 → Ground Plane (GND)
+Pin 12 → Ground Plane (GND)
+Pin 13 → Ground Plane (GND)
+Pin 14 → Ground Plane (GND)
+Pin 15 → Ground Plane (GND)
+Pin 16 → Ground Plane (GND)
+```
+
+## POWER DISTRIBUTION
+```
+24V Input: J3 Pin 1 → F1 Pin 1 → U3 Pin 1,8 → D1 Pin 1 → J4 Pin 11
+3.3V Output: U3 Pin 7 → L1 Pin 1 → L1 Pin 2 → C1, C2 → 3.3V Plane → J4 Pin 12
+Ground: All GND pins → Ground Plane (Layers 2 & 6)
+```
+
+## SIGNAL ROUTING
+```
+EtherCAT: U1 (P1 pins) → R4, R5 → J4 (Pins 1-4)
+SPI: U1 → J4 (Pins 7-10, with ESD protection D8-D11)
+I2C: U1 → U2, J6 (with pull-up R1, R2)
+Clock: Y1 → U1 (with load caps C11, C12)
+Status LEDs: U1 → D3-D7 → R9-R13 → GND
+Development: U1 → J5, J6, SW1
+```

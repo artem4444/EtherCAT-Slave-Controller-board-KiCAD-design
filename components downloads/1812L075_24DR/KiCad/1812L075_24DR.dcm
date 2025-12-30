@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP 1812L075_24DR
+D PTC 24V POLYFUSE SURF MOUNT 1812 .750A
+K
+F http://www.littelfuse.com/~/media/electronics/datasheets/resettable_ptcs/littelfuse_ptc_1812l_datasheet.pdf.pdf
+$ENDCMP
+#
+#End Doc Library
